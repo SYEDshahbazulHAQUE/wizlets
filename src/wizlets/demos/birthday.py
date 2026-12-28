@@ -1,0 +1,46 @@
+"""Birthday paradox: how many people until two share a birthday?"""
+
+import random
+
+from . import Demo
+
+
+def check_room(job):
+    seed, people, tries = job
+    rng = random.Random(seed)
+    matches = 0
+    for i in range(tries):
+        birthdays = []
+        for j in range(people):
+            day = rng.randint(1, 365)
+            if day in birthdays:
+                matches = matches + 1
+                break
+            birthdays.append(day)
+    return matches
+
+
+def demo(quick=False):
+    tries = 200 if quick else 2000
+    sizes = [10, 20, 23, 30, 50]
+    items = []
+    seed = 0
+    for people in sizes:
+        for piece in range(4):
+            items.append((seed, people, tries))
+            seed = seed + 1
+
+    def wrap_up(results):
+        lines = []
+        for index, people in enumerate(sizes):
+            total = sum(results[index * 4:(index + 1) * 4])
+            percent = total * 100 / (tries * 4)
+            lines.append(str(people) + " people: " + str(round(percent, 1)) + "% chance of a shared birthday")
+        return "\n".join(lines)
+
+    return Demo(
+        title="Birthday paradox",
+        function=check_room,
+        items=items,
+        wrap_up=wrap_up,
+    )
