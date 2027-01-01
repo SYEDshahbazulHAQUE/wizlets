@@ -9,9 +9,9 @@ def check_room(job):
     seed, people, tries = job
     rng = random.Random(seed)
     matches = 0
-    for i in range(tries):
+    for _ in range(tries):
         birthdays = []
-        for j in range(people):
+        for _ in range(people):
             day = rng.randint(1, 365)
             if day in birthdays:
                 matches = matches + 1
@@ -26,7 +26,7 @@ def demo(quick=False):
     items = []
     seed = 0
     for people in sizes:
-        for piece in range(4):
+        for _ in range(4):
             items.append((seed, people, tries))
             seed = seed + 1
 
@@ -37,10 +37,7 @@ def demo(quick=False):
             total = sum(results[index * 4 : (index + 1) * 4])
             percent = total * 100 / (tries * 4)
             lines.append(
-                str(people)
-                + " people: "
-                + str(round(percent, 1))
-                + "% chance of a shared birthday"
+                str(people) + " people: " + str(round(percent, 1)) + "% chance of a shared birthday"
             )
             if percent > 50 and over_half is None:
                 over_half = people
