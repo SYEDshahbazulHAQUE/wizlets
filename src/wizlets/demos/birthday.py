@@ -21,7 +21,7 @@ def check_room(job):
 
 
 def demo(quick=False):
-    tries = 200 if quick else 2000
+    tries = 1000 if quick else 10000
     sizes = [10, 20, 23, 30, 50]
     items = []
     seed = 0
@@ -32,10 +32,19 @@ def demo(quick=False):
 
     def wrap_up(results):
         lines = []
+        over_half = None
         for index, people in enumerate(sizes):
-            total = sum(results[index * 4:(index + 1) * 4])
+            total = sum(results[index * 4 : (index + 1) * 4])
             percent = total * 100 / (tries * 4)
-            lines.append(str(people) + " people: " + str(round(percent, 1)) + "% chance of a shared birthday")
+            lines.append(
+                str(people)
+                + " people: "
+                + str(round(percent, 1))
+                + "% chance of a shared birthday"
+            )
+            if percent > 50 and over_half is None:
+                over_half = people
+        lines.append("It takes " + str(over_half) + " people to pass a 50% chance.")
         return "\n".join(lines)
 
     return Demo(
